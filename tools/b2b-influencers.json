@@ -1,0 +1,365 @@
+{
+ "server": "B2B Influencers",
+ "checked": "2026-12-21",
+ "tools": [
+  {
+   "name": "find_creators_for_brand",
+   "description": "For a brand name: the creators, newsletters and podcasts it already sponsors or partners with, other brands that sponsor the same ones (competitors in the same audience), and similar profiles it has not worked with yet.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "brand": {
+      "type": "string",
+      "description": "Brand name, e.g. HubSpot"
+     }
+    },
+    "required": [
+     "brand"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "find_sponsor_prospects",
+   "description": "Brands that sponsor or partner with creators similar to this one (same topics or audience) but have not worked with it yet, each with the profiles that show it. Leads for a creator, competitor intel for a brand.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "get_brand",
+   "description": "Get the creators linked to a brand, grouped by disclosed deals, partners, customers, organic mentions and insiders, each with a quote and post link. Use to find who to approach.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "get_creator",
+   "description": "Get one creator by id: accounts and audience, cadence, best and latest work with summaries, sponsors rolled up with every appearance, guests, recommended tools, the catalogue of what they published, and similar creators.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "get_publication",
+   "description": "Get one newsletter or podcast by id: reach, cadence, fit, every sponsor rolled up with the issues it appeared in, guests, recommendations, and the issue index with summaries. Pass kind to distinguish profiles that share an id.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "newsletter",
+       "podcast"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "get_shortlist",
+   "description": "Get one ranked shortlist by slug, with every entry.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "slug": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "slug"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "get_sponsorship_index",
+   "description": "The monthly B2B sponsorship index: brand appearances including partners and affiliates, newly observed brands, profiles ranked by appearances and totals by topic. Omit month for the latest.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "month": {
+      "type": "string",
+      "description": "YYYY-MM"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "get_sponsorship_options",
+   "description": "Everything a brand needs to book one creator, newsletter or podcast: prices they publish (media kit or their own booking page), audience stats they report (countries, age, gender, open or view rate), past partners, how to book, and how their price compares with peers. Pass the id from lookup or search. Pass kind to distinguish profiles that share an id.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "newsletter",
+       "podcast",
+       "creator"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "get_sponsorship_prices",
+   "description": "What B2B newsletters, podcasts and creators charge, from prices they publish themselves: median, quartiles, CPM and the cheapest and priciest offers per format, plus by audience, and every profile you can book at a published price (cheapest first).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "format": {
+      "type": "string",
+      "enum": [
+       "newsletter",
+       "podcast",
+       "youtube",
+       "linkedin",
+       "x"
+      ]
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "list_shortlists",
+   "description": "Ranked shortlists of creators, newsletters and podcasts for one topic and audience, e.g. AI infrastructure podcasts for engineers. Filter by words.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "youtube",
+       "x",
+       "newsletter",
+       "podcast",
+       "all"
+      ]
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "list_topics",
+   "description": "List topic ids with creator counts.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "lookup",
+   "description": "Resolve a creator, show or newsletter from a name, @handle or any profile URL (X, YouTube, LinkedIn, Substack, a homepage, or a page on this site). Start here when you have a specific person or publication in mind.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Name, handle or URL"
+     }
+    },
+    "required": [
+     "q"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "search_brands",
+   "description": "Find brands discussed by B2B creators, with counts of disclosed deals and organic mentions.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     },
+     "min_creators": {
+      "type": "integer"
+     },
+     "has_deals": {
+      "type": "boolean"
+     },
+     "limit": {
+      "type": "integer",
+      "maximum": 50
+     },
+     "offset": {
+      "type": "integer"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "search_creators",
+   "description": "Search B2B creators on LinkedIn, YouTube and X by words, topic, platform and follower range. LinkedIn creators carry a verdict and fit notes; YouTube and X creators carry platforms, followers and sponsors seen. Call list_topics for valid topic ids.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Words that must all match"
+     },
+     "topic": {
+      "type": "string"
+     },
+     "platform": {
+      "type": "string",
+      "enum": [
+       "linkedin",
+       "youtube",
+       "x"
+      ]
+     },
+     "min_followers": {
+      "type": "integer"
+     },
+     "max_followers": {
+      "type": "integer"
+     },
+     "has_youtube": {
+      "type": "boolean"
+     },
+     "has_partnership_info": {
+      "type": "boolean"
+     },
+     "sort": {
+      "type": "string",
+      "enum": [
+       "-followers",
+       "followers",
+       "name"
+      ]
+     },
+     "limit": {
+      "type": "integer",
+      "maximum": 50
+     },
+     "offset": {
+      "type": "integer"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  {
+   "name": "search_publications",
+   "description": "Find active B2B newsletters and podcasts: what each covers, who it suits, subscribers where Substack shows them, and sponsors. Podcasts include a Podscan audience estimate where matched. For prices and how to book, call get_sponsorship_options.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "newsletter",
+       "podcast"
+      ]
+     },
+     "topic": {
+      "type": "string"
+     },
+     "sponsor": {
+      "type": "string"
+     },
+     "has_sponsors": {
+      "type": "boolean"
+     },
+     "min_audience": {
+      "type": "integer",
+      "description": "Podcasts only: minimum Podscan audience estimate"
+     },
+     "limit": {
+      "type": "integer",
+      "maximum": 50
+     },
+     "offset": {
+      "type": "integer"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  }
+ ]
+}
